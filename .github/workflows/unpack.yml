@@ -1,0 +1,23 @@
+name: Unpack TerraGnome ZIPs
+on:
+  push:
+    branches: [main]
+    paths: ['TerraGnome-7-all-part*.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          for z in TerraGnome-7-all-part*.zip; do unzip -qo "$z" -d /tmp/x; done
+          cp -a /tmp/x/terragnome-rover/. .
+          if [ -d source ]; then (cd source && sha256sum --quiet -c SHA256SUMS.txt); fi
+          git rm -q --ignore-unmatch TerraGnome-7-all-part*.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unpack rover files into folders"
+          git push
