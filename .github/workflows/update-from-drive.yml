@@ -1,0 +1,39 @@
+name: Fetch rover files from Google Drive
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-from-drive.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir -p /tmp/z /tmp/x
+          while read -r id sum; do
+            curl -sSfL --retry 4 -o "/tmp/z/$sum.zip" "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t"
+            echo "$sum  /tmp/z/$sum.zip" | sha256sum -c -
+            unzip -qo "/tmp/z/$sum.zip" -d /tmp/x
+          done <<'LIST'
+          1ooTih3-RsDXq9YOHmCQfCL3v722NVRqo 8f5fc82256ce53e8be84db97157959fe8e35972259bd8304921a9bdff8f0e0d9
+          1ENmxD6o-U-zBuHW57gH8nl7qABPasHj- daa367df249a1d0d047cf61a56241bcad9e711b4b2cb9d81a9592f3be8dc70b7
+          1n1bOAETXiaCNinrtja8JwRDXozQzpbRN 00bff5286348895f52c0f15c8face17e859c7040501beb7cfcf767816eb28977
+          1nr_pIGsY-Chdc2t8su2vSFGeuc_mY4Tj 429139f0a18efdedc37a76bd9e6a39e04bd4ba5b738825535ef40cacc1323fb2
+          1MsyCJ_F7oMSwv6M7PspDspfKCH4Qh3Dt 6f7fd5edfaa48a7dfb4604d270d38ab35c9b4694f1529c9fe08015e6d9cf1d47
+          19Kso_cEY9hUq7LnN2B4P1Cx4r9fqnXnf 670158e6dbdb7b314cc55a99a9d03729b31aa71d6bc9405f8c52a12bcf3522d1
+          171_9P_qYoWDvrueIoxuDvtGA13JNF8Rp 688d079ed9c5243cf3fed22fd11d6440a238cc7bd646ceccabef8ccda4da6188
+          LIST
+          (cd /tmp/x/terragnome-rover/source && sha256sum --quiet -c SHA256SUMS.txt)
+          git rm -rq --ignore-unmatch source cad cnc docs build simulation images README.md CHECK_REPORT.pdf .gitattributes
+          cp -a /tmp/x/terragnome-rover/. .
+          (cd /tmp/x/terragnome-rover && find . -type f | wc -l)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f source cad cnc docs build simulation images README.md CHECK_REPORT.pdf .gitattributes
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -qm "Replace rover files with the vented version"
+          git push
