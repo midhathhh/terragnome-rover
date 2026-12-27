@@ -8,11 +8,11 @@ This page gives the numbers each electrical part had to meet, the part chosen, a
 
 | Requirement | Value used | Basis |
 |---|---|---|
-| Rover weight | 11.2 kg | An earlier CAD weight of 9.7 kg, plus 1.5 kg allowed for wiring and mud. The CAD is now 9.9 kg, about 2% more in total, so real times may be a little shorter |
+| Rover weight | 11.45 kg | 9.95 kg from the CAD, plus 1.5 kg allowed for wiring and mud |
 | Drive wheel radius | 33 mm | CAD |
 | Working speed | 12 cm/s | Slow enough for clear side pictures |
 | Rolling drag, firm / damp / soft soil | 20% / 30% / 45% of weight | The damp and soft values are our estimates |
-| Torque per motor, driving on damp soil | 5.5 kg·cm | drag × weight ÷ 2 tracks × wheel radius |
+| Torque per motor, driving on damp soil | 5.7 kg·cm | drag × weight ÷ 2 tracks × wheel radius |
 | Torque per motor, stuck 40 mm deep and climbing out at 10° | 12 kg·cm | Compare torque tab in the CAD |
 | Battery voltage | 11.1 V nominal, 12.6 V full, 9.9 V cut-off | 3 LiPo cells in series |
 | Space for each battery | 147 × 49 × 30 | CAD |
@@ -23,15 +23,16 @@ Steady driving on damp soil at 12 cm/s:
 
 | Load | Power |
 |---|---|
-| Two motors with their drivers | 14.7 W |
-| ESP32, encoders and cooling fan, through the 5 V converter | 2.3 W |
+| Two motors with their drivers | 15.0 W |
+| ESP32 and encoders, through the 5 V converter | 1.1 W |
+| Exhaust fan, 12 V | 1.8 W |
 | Relay coil | 1.8 W |
 | Low-voltage cut-off board | 0.25 W |
-| **Total** | **19.0 W** |
+| **Total** | **20.0 W** |
 
 The Raspberry Pi 5 is taken as 7 W. It runs from its own power bank, so it is not in this total.
 
-**Drive time = usable energy ÷ power.** Two 5200 mAh packs hold 115 Wh. Using 80% of that gives 92 Wh, so 92 ÷ 19.0 = 4.9 hours calculated. We plan on 77% of that, **3.7 hours**, to allow for rougher ground, older batteries and motor differences.
+**Drive time = usable energy ÷ power.** Two 5200 mAh packs hold 115 Wh. Using 80% of that gives 92 Wh, so 92 ÷ 20.0 = 4.6 hours calculated. We plan on 77% of that, **3.6 hours**, to allow for rougher ground, older batteries and motor differences.
 
 ## 3. Current at each point, and its fuse
 
@@ -39,8 +40,8 @@ The Raspberry Pi 5 is taken as 7 W. It runs from its own power bank, so it is no
 |---|---|---|---|
 | Each motor | 1.3 A | 7 A, jammed | Driver listed at 43 A |
 | Each battery | 0.8 A | 7 A, both motors jammed. 14 A if only one battery is plugged in | 15 A fuse |
-| Main line | 1.6 A | 14 A, both motors jammed | 20 A fuse, 40 A relay |
-| Control line: converter and relay coil | 0.34 A | Well under 1 A | 3 A fuse |
+| Main line | 1.7 A | 14 A, both motors jammed | 20 A fuse, 40 A relay |
+| Control line: converter, fan and relay coil | 0.40 A | Well under 1 A | 3 A fuse |
 | Stop loop: relay coil only | 0.15 A | 0.15 A | 1 A fuse |
 | Power bank to the Pi | 1.4 A average | 3 A, the bank's limit | 5 V, 3 A port |
 
@@ -75,7 +76,7 @@ It does not have the longest drive time. It was chosen because its screw holes a
 |---|---|---|---|
 | Current per motor | At least 7 A | Listed at 43 A | 2 A |
 | Voltage lost inside | As little as possible | About 0.04 V at 1.3 A | About 1.8 V |
-| Drive time on damp soil | | 3.7 h | 3.0 h |
+| Drive time on damp soil | | 3.6 h | 2.9 h |
 
 The 43 A is a seller's figure for the chip. The board should not be trusted with that for long, but the rover needs only 7 A. [InStock.pk, Rs 1,180 each](https://instock.pk/high-power-intelligent-h-bridge-motor-driver-module-ibt-2-43a-for-arduino-bts7960.html).
 
@@ -84,7 +85,7 @@ The 43 A is a seller's figure for the chip. The board should not be trusted with
 | Parameter | Needed | Chosen |
 |---|---|---|
 | Voltage | To suit 12 V motors | 11.1 V |
-| Energy | As much as fits the space | 115 Wh together, about 3.7 hours on damp soil |
+| Energy | As much as fits the space | 115 Wh together, about 3.6 hours on damp soil |
 | Discharge rating | 14 A from one pack, which is 2.7 C | 30 C listed |
 | Size | At most 147 × 49 × 30 each | 146 × 49 × 29 listed |
 
@@ -121,7 +122,7 @@ A 4-channel level converter drops the encoders' 5 V signals to the 3.3 V that th
 
 ### 5 V converter: XL4015
 
-It feeds the ESP32, the encoders and the fan: about 0.4 A of its 5 A rating. The spare capacity keeps it cool. [Electrobes, Rs 350](https://electrobes.com/product/5a-xl4015-dc-dc-step-down-buck-converter-module/).
+It feeds the ESP32 and the encoders: about 0.2 A of its 5 A rating. The spare capacity keeps it cool. [Electrobes, Rs 350](https://electrobes.com/product/5a-xl4015-dc-dc-step-down-buck-converter-module/).
 
 ### Self-driving computer: Raspberry Pi 5, 4 GB
 
@@ -132,7 +133,7 @@ It handles the front camera and steering. The Pi 5 has the processing power to s
 | Parameter | Needed | Chosen |
 |---|---|---|
 | Output | 5 V, 3 A. The Pi cannot use 9 V or 12 V | Has a 5 V, 3 A output |
-| Energy | 7 W for at least 3.7 hours, 26 Wh | About 27.5 Wh usable, 3.9 hours |
+| Energy | 7 W for at least 3.6 hours, 25 Wh | About 27.5 Wh usable, 3.9 hours |
 | Size | At most 149 × 75 × 16 | 148.4 × 73 × 15 |
 | Working temperature | The field temperature, in the shade | 5 to 35 °C. **Do not use it on hotter days** |
 
@@ -142,9 +143,24 @@ Its own supply also means a hard-working motor cannot pull the Pi's voltage down
 
 At 3 A the Pi 5 limits the power to its USB ports, so do not run a power-hungry USB device from it.
 
-### Cooling fan: 5 V, 30 × 30 × 10
+### Cooling: 40 mm, 12 V exhaust fan with a filtered intake
 
-At most 0.2 A, and small enough to stand beside the Pi. It stirs the air inside the sealed box and blows it onto the metal side, so no dust or water gets in. **How much it cools has not been calculated.** Measure it on the first drives. [Electrobes, Rs 300](https://electrobes.com/product/raspberry-pi-cooling-fan-dc-5v/).
+| Parameter | Needed | Chosen |
+|---|---|---|
+| Heat to remove | About 20 W | |
+| Air inside on a 35 °C day | Under 60 °C, where the battery heat switch opens | About 48 °C estimated, or 54 °C with a dirty filter |
+| Supply | From the 12 V line after the power switch, so it also runs after the stop button is pressed | 12 V, about 0.15 A |
+| Size | At most 40 × 40 × 10 | 40 × 40 × 10 |
+
+The first design had a sealed box with a small fan that only stirred the air. An estimate put that box at about 70 °C on a 35 °C day, so it was changed. Air now comes in at the nose through washable foam and is blown out at the tail. Both openings sit under printed hoods that are open only at the bottom.
+
+**These temperatures are rough estimates.** Measure them on the first drives. [Electrobes, Rs 250](https://electrobes.com/product/dc-12v-cooling-fan-40x40x10mm/).
+
+The trade-off: the box is no longer sealed. Keep the rover out of rain and standing water, and check the filter before every drive.
+
+### Box temperature sensor: DS18B20
+
+It reads the air in the box, so the ESP32 can warn the phone at 50 °C and stop the motors at 57 °C. The most likely cause is a clogged filter. It runs at 3.3 V with one 4.7 kΩ resistor. [ePro, Rs 290](https://epro.pk/product/ds18b20-waterproof-temperature-sensor-in-pakistan/).
 
 ### Tilt and turn sensor: MPU6050
 
@@ -171,7 +187,7 @@ The CAD boxes were first drawn from makers' sizes and common board sizes. On 27 
 | Another 5200 mAh battery | 147 × 49 × 30 | [133 × 43 × 40 at W11stop](https://w11stop.com/11-1v-5200mah-3s-lipo-battery) | **Too thick. Do not buy this one** |
 | Motor driver BTS7960 | 50 × 50 × 45 high | [50 × 50 × 43 at InStock.pk](https://instock.pk/high-power-intelligent-h-bridge-motor-driver-module-ibt-2-43a-for-arduino-bts7960.html) | Fits |
 | Cut-off XY-CD60 | 79 × 43 × 40 high | [79 × 43 × 38 on AliExpress](https://www.aliexpress.us/item/3256803065968520.html). No Pakistani listing found | Fits |
-| Fan | 30 × 30 × 10 | [30 × 30 × 10, or 7, at Electrobes](https://electrobes.com/product/raspberry-pi-cooling-fan-dc-5v/) | Fits |
+| Exhaust fan | 40 × 40 × 10 | [40 × 40 × 10 at Electrobes](https://electrobes.com/product/dc-12v-cooling-fan-40x40x10mm/) | Fits |
 | Motor, 5 V converter, ESP32, motion sensor | See the drawing | No size on the shop's page | Measure |
 
 Sellers' sizes can be wrong. **Buy the parts and measure them before any metal is cut.**
@@ -181,5 +197,7 @@ Sellers' sizes can be wrong. **Buy the parts and measure them before any metal i
 1. Check the size of the batteries, motors, power bank, its plug and the fan. The metal parts are cut to fit them.
 2. Use the full list in [SHOPPING_LIST.xlsx](../build/SHOPPING_LIST.xlsx).
 3. Have someone qualified check the wiring before you connect a battery.
+
+How this compares with other robots and with the datasheets is in [LITERATURE_CHECK.md](LITERATURE_CHECK.md).
 
 To see the circuit working, download [Electrical_bench_offline.html](../simulation/Electrical_bench_offline.html) and double-click it. The wiring is in step 37 of the [build guide](../build/BUILD_GUIDE.pdf).

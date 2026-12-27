@@ -7,7 +7,7 @@ Every part we make, with its 3D view, CAD file and shop drawing. Sizes are in mm
 - **DXF** is the flat cutting outline.
 - **Drawing** has the sizes, holes and notes.
 
-Whole rover: [3D view](view/WHOLE_ROVER.stl) (simplified, for looking only) · [STEP](TerraGnome_full_assembly.step) (all 517 parts, exact)
+Whole rover: [3D view](view/WHOLE_ROVER.stl) (simplified, for looking only) · [STEP](TerraGnome_full_assembly.step) (all 526 parts, exact)
 
 ## Flat plates: router or laser
 
@@ -76,6 +76,7 @@ Whole rover: [3D view](view/WHOLE_ROVER.stl) (simplified, for looking only) · [
 | <img src="pictures/camera_holder.jpg" width="150"> | `camera_holder` | 1 | PETG | - | [3D view](view/camera_holder.stl) · [STEP](parts/camera_holder.step) · [Drawing](../cnc/drawings/camera_holder.pdf) · [STL to print](print/camera_holder.stl) |
 | <img src="pictures/switch_holder.jpg" width="150"> | `switch_holder` | 1 | PETG | - | [3D view](view/switch_holder.stl) · [STEP](parts/switch_holder.step) · [Drawing](../cnc/drawings/switch_holder.pdf) · [STL to print](print/switch_holder.stl) |
 | <img src="pictures/bank_box.jpg" width="150"> | `bank_box` | 1 | PETG, white | - | [3D view](view/bank_box.stl) · [STEP](parts/bank_box.step) · [Drawing](../cnc/drawings/bank_box.pdf) · [STL to print](print/bank_box.stl) |
+| <img src="pictures/vent_hood.jpg" width="150"> | `vent_hood` | 2 | PETG, white | - | [3D view](view/vent_hood.stl) · [STEP](parts/vent_hood.step) · [Drawing](../cnc/drawings/vent_hood.pdf) · [STL to print](print/vent_hood.stl) |
 
 ## Rubber and foam: cut by hand, not for the shop
 
@@ -83,6 +84,7 @@ Whole rover: [3D view](view/WHOLE_ROVER.stl) (simplified, for looking only) · [
 |---|---|---|---|---|---|
 | <img src="pictures/gasket.jpg" width="150"> | `gasket` | 1 | EPDM rubber sheet | 3 | [3D view](view/gasket.stl) · [STEP](parts/gasket.step) · [DXF](../cnc/hand_cut/gasket.dxf) · [Drawing](../cnc/hand_cut/gasket.pdf) |
 | <img src="pictures/bank_gasket.jpg" width="150"> | `bank_gasket` | 1 | EPDM rubber sheet | 2 | [3D view](view/bank_gasket.stl) · [STEP](parts/bank_gasket.step) · [DXF](../cnc/hand_cut/bank_gasket.dxf) · [Drawing](../cnc/hand_cut/bank_gasket.pdf) |
+| <img src="pictures/filter_foam.jpg" width="150"> | `filter_foam` | 1 | Washable filter foam | 10 | [3D view](view/filter_foam.stl) · [STEP](parts/filter_foam.step) · [DXF](../cnc/hand_cut/filter_foam.dxf) · [Drawing](../cnc/hand_cut/filter_foam.pdf) |
 | <img src="pictures/bank_pad.jpg" width="150"> | `bank_pad` | 2 | Soft EVA foam sheet | 1.5 | [3D view](view/bank_pad.stl) · [STEP](parts/bank_pad.step) · [DXF](../cnc/hand_cut/bank_pad.dxf) · [Drawing](../cnc/hand_cut/bank_pad.pdf) |
 | <img src="pictures/idler_gasket.jpg" width="150"> | `idler_gasket` | 2 | EPDM rubber sheet | 1.5 | [3D view](view/idler_gasket.stl) · [STEP](parts/idler_gasket.step) · [DXF](../cnc/hand_cut/idler_gasket.dxf) · [Drawing](../cnc/hand_cut/idler_gasket.pdf) |
 | <img src="pictures/rubber_washer.jpg" width="150"> | `rubber_washer` | 6 | EPDM rubber sheet | 1.5 | [3D view](view/rubber_washer.stl) · [STEP](parts/rubber_washer.step) · [DXF](../cnc/hand_cut/rubber_washer.dxf) · [Drawing](../cnc/hand_cut/rubber_washer.pdf) |

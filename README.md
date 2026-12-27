@@ -4,7 +4,7 @@
 
 > **Buy and measure the parts before cutting.** This version has room for the batteries, motor drivers and cut-off at the sizes shops list. See [ELECTRICAL_LAYOUT.pdf](docs/ELECTRICAL_LAYOUT.pdf). Listed sizes can be wrong, so get a price quote now but hold the cutting until you have measured the real parts. Throw away any drawings from before 27 December 2026: many plates changed.
 
-A small tracked rover, about 33 cm long and 10 to 11 kg, that carries a camera between rows of wheat. This folder holds everything needed to see, quote, make and assemble it. No 3D Builds account is needed. All sizes are in mm.
+A small tracked rover, about 33 cm long and 10 to 11 kg, that carries a camera along a wheat lane. It is 27 cm wide, so it needs an open lane of about 35 cm. It does not fit between normally sown wheat rows. This folder holds everything needed to see, quote, make and assemble it. No 3D Builds account is needed. All sizes are in mm.
 
 ## Where to look
 
@@ -16,7 +16,8 @@ A small tracked rover, about 33 cm long and 10 to 11 kg, that carries a camera b
 | **Know why each electrical part was chosen** | [docs/ELECTRICAL_SELECTION.md](docs/ELECTRICAL_SELECTION.md) |
 | **See where each electrical part goes**, with sizes in mm | [docs/ELECTRICAL_LAYOUT.pdf](docs/ELECTRICAL_LAYOUT.pdf) |
 | **Read the simulation results** | [docs/SIMULATION_ANALYSIS.md](docs/SIMULATION_ANALYSIS.md) |
-| Read both reports as one PDF | [docs/DESIGN_REPORT.pdf](docs/DESIGN_REPORT.pdf) |
+| **Compare it with other robots and datasheets** | [docs/LITERATURE_CHECK.md](docs/LITERATURE_CHECK.md) |
+| Read all three reports as one PDF | [docs/DESIGN_REPORT.pdf](docs/DESIGN_REPORT.pdf) |
 | Build it | [build/BUILD_GUIDE.pdf](build/BUILD_GUIDE.pdf) |
 | Buy the parts | [build/SHOPPING_LIST.xlsx](build/SHOPPING_LIST.xlsx) |
 | See what is assumed or unsolved | [CHECK_REPORT.pdf](CHECK_REPORT.pdf) |
@@ -43,9 +44,11 @@ The same part has the same name everywhere, such as `inner_plate.step`, `inner_p
 
 ## Power and cooling
 
-- Two 3S 5200 mAh LiPo batteries run the motors, the ESP32 and the fan.
+- Two 3S 5200 mAh LiPo batteries run the motors, the ESP32 and the exhaust fan.
 - A slim 10,000 mAh power bank (5 V, 3 A) runs only the Raspberry Pi. It sits in its own sealed box on the hatch. Its maker rates it for 5 to 35 °C.
-- A 30 mm 5 V fan stirs the air inside the sealed electronics box. It makes no opening to the outside.
+- A 40 mm, 12 V fan blows warm air out at the tail. Clean air comes in at the nose through a washable filter. Both openings sit under hoods that face down.
+- A temperature sensor in the box should warn you when the filter clogs.
+- The box is no longer sealed: keep the rover out of rain and standing water.
 
 ![Inside the rover](images/inside.jpg)
 

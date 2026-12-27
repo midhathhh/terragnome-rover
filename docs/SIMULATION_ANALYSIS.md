@@ -1,6 +1,6 @@
 # Simulation analysis
 
-Five kinds of simulation were run on the TerraGnome design before cutting any metal. This page says how each was set up, what it found, and how far to trust it.
+Six kinds of simulation were run on the TerraGnome design before cutting any metal. This page says how each was set up, what it found, and how far to trust it.
 
 > These are computer estimates, not tests of a built rover. "Estimated pass" means the design met its target in the simulation. Have someone qualified check the design before it is made or used.
 
@@ -10,11 +10,11 @@ Five kinds of simulation were run on the TerraGnome design before cutting any me
 |---|---|---|
 | Do the main parts hold? | 6 of 6 strength tests are above the target factor of 2 | Estimated pass. The swing arm has the least to spare, at 2.14 |
 | Can the motors pull it out of 40 mm of mud? | They give 3.1 times the torque needed for a moment, and their gears should take about 2.0 times that torque | Estimated pass |
-| Does it cross rough ground and a ridge? | Yes, upright, in the three scenes shown. The ridge was crossed in 12 of 13 tries | Estimated pass, but it can get stuck on a ridge |
+| Does it cross rough ground and a ridge? | Yes, upright, in the three scenes shown. The ridge was crossed in 11 of 13 tries | Estimated pass, but it can get stuck on a ridge |
 | Does the suspension help? | About 29% less jerk than fixed wheels | Kept |
-| How long does it run? | About 3.7 hours on damp soil at 12 cm/s, likely 2.8 to 4.9 | Estimate. Measure it |
+| How long does it run? | About 3.6 hours on damp soil at 12 cm/s, likely 2.7 to 4.6 | Estimate. Measure it |
 | Do the safety cut-offs stop the motors? | Yes in all 8 faults tried. 4 of them need the ESP32 program, which is not written yet | Must be tested on the real rover |
-| Does the box stay cool? | **Not calculated** | Measure it |
+| Does the box stay cool? | About 48 °C inside on a 35 °C day with a clean filter. Sealed, it would reach about 70 °C | Rough estimate. Measure it |
 
 ## 2. Strength
 
@@ -44,13 +44,13 @@ Dark red is the highest stress. The bending is drawn much larger than it is.
 
 - The swing arm is the weakest tested part. Do not add weight without running this test again, and avoid hard hits at speed.
 - The mast result depends on how the edge of a held hole is read. The raw peak there is 185 N/mm². Taken as real, that would give a factor of 1.5, below the target. The solver treats it as an effect of the perfectly rigid support.
-- All six tests were run again after the box was made taller. The arms would have dropped just under the target with the extra weight, so their neck was made wider.
+- All six tests were run again after the box was made taller, and once more after the vents were added. With the taller box, the arms would have dropped just under the target with the extra weight, so their neck was made wider.
 
 **Not covered:** screws, glue, bearings, springs, tracks, plastic parts, the bumper brackets, the frame as a whole, sudden knocks, wear, heat and rust.
 
 ## 3. Pull in mud
 
-**Setup:** soil formulas, not a test in real mud. The rover weighs 11.4 kg, is sunk 40 mm, climbs out at 10°, and loses half its effort to steering. The mud strength is 3 kPa.
+**Setup:** soil formulas, not a test in real mud. The rover weighs 11.5 kg, is sunk 40 mm, climbs out at 10°, and loses half its effort to steering. The mud strength is 3 kPa.
 
 **Result:** each motor needs about 12 kg·cm.
 
@@ -71,7 +71,7 @@ Dark red is the highest stress. The bending is drawn much larger than it is.
 | Scene | Limit | Result |
 |---|---|---|
 | Scout a lane for 20 s | Stay upright, drive over 1.2 m | About 1.4 m, tilted by up to about 7° |
-| Cross a 40 mm ridge | Stay upright, drive over 0.75 m | About 0.99 m, upright at the end |
+| Cross a 40 mm ridge | Stay upright, drive over 0.75 m | About 0.95 m, tilted by up to about 15°. It got stuck in 2 of 13 tries with slightly different timing |
 | Bump into a post | Stop between 0.25 and 0.36 m | Stopped at 0.33 m, when the bumper was pressed |
 
 The film is [TRY_IT.mp4](../simulation/TRY_IT.mp4).
@@ -94,7 +94,7 @@ The film is [TRY_IT.mp4](../simulation/TRY_IT.mp4).
 
 ## 6. Electrical circuit
 
-**Setup:** a simulation of the whole circuit: battery voltage and sag, fuses, relay loop, drivers, motors, encoders and the ESP32's rules. The figures come from sellers' pages and typical values. It was run at 11.2 kg. The rover is now about 2% heavier, so real times may be a little shorter. How each part was chosen is in [ELECTRICAL_SELECTION.md](ELECTRICAL_SELECTION.md).
+**Setup:** a simulation of the whole circuit: battery voltage and sag, fuses, relay loop, drivers, motors, encoders and the ESP32's rules. The figures come from sellers' pages and typical values. It was run at 11.45 kg. How each part was chosen is in [ELECTRICAL_SELECTION.md](ELECTRICAL_SELECTION.md).
 
 ### Drive time on one charge
 
@@ -102,9 +102,9 @@ Pi on its own power bank, 12 cm/s:
 
 | Soil | Current per motor | Total power | Planned time | Likely range |
 |---|---|---|---|---|
-| Firm, dry | 1.0 A | 14.3 W | 5.0 h. The Pi's bank ends at 3.9 h | 3.8 to 6.5 h |
-| Damp | 1.3 A | 19.0 W | 3.7 h | 2.8 to 4.9 h |
-| Soft, wet | 1.8 A | 27.4 W | 2.6 h | 2.0 to 3.4 h |
+| Firm, dry | 1.0 A | 15.1 W | 4.7 h. The Pi's bank ends at 3.9 h | 3.5 to 6.1 h |
+| Damp | 1.3 A | 20.0 W | 3.6 h | 2.7 to 4.6 h |
+| Soft, wet | 1.8 A | 28.7 W | 2.5 h | 1.9 to 3.2 h |
 
 The likely range covers 8 in 10 of 20,000 runs that varied ground drag, motor quality, battery age and electronics draw.
 
@@ -129,22 +129,35 @@ Other cases:
 
 - **One battery unplugged:** it kept driving on the other.
 - **Power bank unplugged while you drive by phone:** no effect on driving.
-- **Fan unplugged:** it kept driving. The box would get hotter, but by how much is not calculated.
+- **Fan unplugged:** it kept driving in the circuit simulation. By the heat estimate in section 7, the 60 °C switch would then stop it on a hot day.
 - **Batteries run right down:** the 9.9 V cut-off opened only when the packs were almost empty. Change them at about 20%.
 
 "Almost at once" is how the simulation treats a switch. A real relay takes a few thousandths of a second to open, and the rover then needs a moment to roll to a stop. The simulation also assumes the relay always opens. A real one can stick shut, so test it before every drive.
 
-## 7. Checks on the files
+## 7. Heat in the box
 
-- 517 parts, with no overlaps found at the sizes drawn. The battery, motor driver and cut-off are drawn at shop-listed sizes. See [section 5 of the electrical page](ELECTRICAL_SELECTION.md).
-- Body size 268.8 wide × 328.9 long, in mm.
-- 9.9 kg from the CAD, under the 10 kg limit set for it.
-- 47 of 47 custom parts match the design in size, volume and quantity.
-- 24 of 24 DXF files have closed outlines and no duplicate lines.
+**Setup:** a simple heat balance, not a flow simulation. About 20 W of heat is made inside: 11 W by the motors and drivers, 5 to 8 W by the Pi, and 3 W by the rest. Heat leaves through the metal walls and with the air that the fan moves. 200,000 runs varied the airflow, wall cooling, sun and Pi load.
+
+| Case | Hotter than outside by | On a 35 °C day | On a 40 °C day |
+|---|---|---|---|
+| **Vents, clean filter** | 13 °C (11 to 15) | About 48 °C | About 53 °C |
+| Vents, dirty filter | 19 °C (15 to 23) | About 54 °C | About 59 °C |
+| Vents, clogged filter | 27 °C (22 to 34) | About 62 °C | About 67 °C |
+| Fan off, or a sealed box | 35 °C (27 to 45) | About 70 °C | About 75 °C |
+
+**What it means:** the vents are needed, and a clean filter matters. The battery heat switch opens at 60 °C. The fan and filter figures are typical values, not from a datasheet for the parts you will buy. Some spots, such as beside the motors, will be hotter than the average air.
+
+## 8. Checks on the files
+
+- 526 parts, with no overlaps found at the sizes drawn. The battery, motor driver and cut-off are drawn at shop-listed sizes. See [section 5 of the electrical page](ELECTRICAL_SELECTION.md).
+- Body size 268.8 wide × 331.2 long, in mm.
+- 9.95 kg from the CAD, just under the 10 kg limit set for it.
+- 49 of 49 custom parts match the design in size, volume and quantity.
+- 25 of 25 DXF files have closed outlines and no duplicate lines.
 
 Details are in [CHECK_REPORT.pdf](../CHECK_REPORT.pdf).
 
-## 8. What to measure on the real rover
+## 9. What to measure on the real rover
 
 These matter most, because the results above depend on them:
 

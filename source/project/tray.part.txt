@@ -14,7 +14,7 @@ part "Electronics tray" {
     outline = slides + mouths
   }
   keyholes = cut(key_plan)
-  // For the two small cable ties that hold the cooling fan
+  // For the two small cable ties that hold the temperature sensor
   tie_holes = hole(plate.top, at: [[-44.8 mm, 8 mm], [-44.8 mm, -16 mm]], d: 3.3 mm)
   // For the Raspberry Pi 5, and a Pi 4 fits them too. The screw heads lie flush underneath, so nothing presses on the batteries
   pi_holes = hole(plate.bottom, at: [[39 mm, 29.5 mm], [39 mm, -19.5 mm], [-19 mm, 29.5 mm], [-19 mm, -19.5 mm]], d: 2.7 mm, countersink_d: 5.2 mm)
@@ -32,6 +32,6 @@ part "Electronics tray" {
   frame level_converter = place(origin: [24 mm, -5 mm, 2 mm], z: [0, 0, 1], x: [1, 0, 0])
   // It reaches past the tray and under the deck, so it comes off before the tray does
   // At the left edge, so it blows onto the metal side wall
-  frame fan = place(origin: [-52 mm, -4 mm, 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame air_sensor = place(origin: [-52 mm, -0.5 mm, 2 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame cutoff = place(origin: [0, 45 mm, 2 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

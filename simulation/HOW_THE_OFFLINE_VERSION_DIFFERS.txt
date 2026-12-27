@@ -3,7 +3,7 @@ TerraGnome_offline.html: how it differs from the 3D Builds design
 It opens in any modern browser by double-clicking it. It needs no internet.
 
 The same as the original
-- All 517 parts, in the same shapes, sizes, colours and places (curves are drawn as small flats, within about 0.1 mm).
+- All 526 parts, in the same shapes, sizes, colours and places (curves are drawn as small flats, within about 0.1 mm).
 - Open it up: the same opening motion, wire groups and notes.
 - Build steps: the same 49 assembly steps and wording.
 - Mud: the same formulas, starting values and motor figures as Compare torque.
